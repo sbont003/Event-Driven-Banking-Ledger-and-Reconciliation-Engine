@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.env
+.DS_Store
+node_modules/
+frontend/dist/
+frontend/node_modules/
+.tools/
+*.db
+.venv/
