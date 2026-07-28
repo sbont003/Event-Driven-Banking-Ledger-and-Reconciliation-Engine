@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LedgerBank</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="top">
+    <div class="brand"><span class="mark">LB</span><div><strong>LedgerBank</strong><small>Event-driven double-entry ledger</small></div></div>
+    <nav id="nav" class="nav hidden">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="accounts">Accounts</button>
+      <button data-view="txns">Transactions</button>
+      <button data-view="recon">Reconciliation</button>
+      <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+  </header>
+  <main>
+    <section id="loginView" class="panel login">
+      <h1>Balanced books. Immutable history.</h1>
+      <p>Deposits, withdrawals and transfers post as balanced debit/credit journals. Corrections use linked reversals — never silent edits.</p>
+      <form id="loginForm">
+        <label>Email <input name="email" value="ops@ledger.local" required /></label>
+        <label>Password <input name="password" type="password" value="ops123" required /></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="hint">Demo: ops@ledger.local / ops123 · Accounts ACC-1001 → ACC-2008</p>
+    </section>
+    <section id="dashboardView" class="hidden">
+      <div class="hero-line"><h2>Operations overview</h2><p id="userChip"></p></div>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section id="accountsView" class="hidden">
+      <h2>Accounts</h2>
+      <div id="accountList" class="list"></div>
+    </section>
+    <section id="txnsView" class="hidden">
+      <div class="hero-line">
+        <h2>Transactions</h2>
+        <button id="transferBtn" type="button">New $50 transfer</button>
+      </div>
+      <div id="txnList" class="list"></div>
+      <div id="txnDetail" class="panel detail hidden"></div>
+    </section>
+    <section id="reconView" class="hidden">
+      <div class="hero-line">
+        <h2>Reconciliation</h2>
+        <button id="runReconBtn" type="button">Run reconciliation</button>
+      </div>
+      <pre id="reconOut" class="panel"></pre>
+      <div id="excList" class="list"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

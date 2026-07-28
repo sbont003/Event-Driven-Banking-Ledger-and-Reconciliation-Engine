@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/data/ledger;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    volumes:
+      - ledger-data:/data
+
+volumes:
+  ledger-data:
